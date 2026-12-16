@@ -1,0 +1,42 @@
+{
+  "data_kind": "simulated_not_hardware_measurements",
+  "network": "10 ohm series with (100 ohm parallel 100 uF)",
+  "methods": [
+    "four-cycle stepped sine",
+    "four-second equal-phase multisine"
+  ],
+  "sample_rate_hz": 10000,
+  "frequencies_hz": [
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0,
+    100.0,
+    200.0,
+    500.0,
+    1000.0
+  ],
+  "per_tone_current_peak_a": 0.0005,
+  "voltage_noise_std_v": 5e-06,
+  "current_noise_std_a": 5e-07,
+  "random_seed": 20261216,
+  "stepped_acquisition_s": 7.552,
+  "multisine_acquisition_s": 4.0,
+  "acquisition_only_speedup": 1.888,
+  "stepped_peak_current_a": 0.0005,
+  "multisine_peak_current_a": 0.003475652813956366,
+  "multisine_rms_current_a": 0.001118033988749894,
+  "multisine_crest_factor": 3.1087183832779477,
+  "excluded": [
+    "transients",
+    "settling",
+    "front-end limits",
+    "quantization",
+    "calibration",
+    "battery behavior",
+    "repeated trials"
+  ],
+  "interpretation": "Equal per-tone excitation; multisine total peak and RMS are higher and are reported."
+}
