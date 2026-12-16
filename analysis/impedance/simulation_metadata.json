@@ -1,0 +1,23 @@
+{
+  "data_kind": "ideal_simulation_not_hardware_measurements",
+  "rs_ohm": 10.0,
+  "rct_ohm": 100.0,
+  "c_f": 0.0001,
+  "sample_rate_hz": 10000,
+  "record_s": 4.0,
+  "corner_frequency_hz": 15.915494309189533,
+  "four_cycle_sweep_acquisition_s": 7.552,
+  "proposal_multisine_acquisition_s": 4.0,
+  "acquisition_only_speedup": 1.888,
+  "max_relative_complex_error": 2.6696707997252153e-14,
+  "excluded": [
+    "noise",
+    "settling",
+    "ADC/DAC errors",
+    "analog front end",
+    "current sink",
+    "battery"
+  ],
+  "numpy_version": "2.5.5",
+  "matplotlib_version": "3.11.2"
+}

@@ -86,7 +86,7 @@ def analyze_record(method, frequencies_hz, duration_s, rng):
 
 
 def main():
-    output = Path(__file__).resolve().parents[1] / "analysis" / "day02"
+    output = Path(__file__).resolve().parents[1] / "analysis" / "comparison"
     output.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(RANDOM_SEED)
     stepped_rows = []
@@ -155,7 +155,7 @@ def main():
     for ax in axs[:1, :].flat:
         ax.legend(fontsize=8)
     axs[1, 0].legend(fontsize=8)
-    fig.suptitle("OverseerBMS Day 2 | RC simulation with equal per-tone current\nSIMULATION ONLY — noise and timing assumptions are illustrative")
+    fig.suptitle("OverseerBMS | RC simulation with equal per-tone current\nSIMULATION ONLY — noise and timing assumptions are illustrative")
     fig.savefig(output / "comparison.png", dpi=170)
     plt.close(fig)
 
