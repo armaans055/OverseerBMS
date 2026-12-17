@@ -1,0 +1,20 @@
+OverseerBMS | powered passive fixture only
+Vrail vcc 0 5
+Vtest supply 0 3.3
+Vdac dac 0 DC 1 AC 0.5 SIN(1 0.5 1k)
+Rs supply mid 10
+Rp mid drain 100
+Cl mid drain 100u
+.include hardware/afe/core.inc
+.nodeset v(sh)=0.01 v(drain)=3.19 v(buf)=3.19 v(gate)=2.22 v(drive)=2.222 v(iraw)=1 v(vraw)=0.44 v(vp)=2.64 v(vn)=2.64 v(fb)=0.01
+.options method=gear itl1=1000 itl4=100 reltol=0.0001
+.control
+op
+print v(sh) v(drain) v(gate) v(iout) v(vout)
+ac dec 30 1 100meg
+let z = 250*v(vout)/v(iout)
+wrdata analysis/afe/invalid-unconverged-ac.dat z v(iout) v(sh)
+tran 2u 6m
+wrdata analysis/afe/invalid-unconverged-tran.dat v(sh) v(gate) v(iout) v(vout)
+.endc
+.end
