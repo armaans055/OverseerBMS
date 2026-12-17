@@ -1,0 +1,27 @@
+OverseerBMS passive load and behavioral sink, simulation only
+Vbench supply 0 3.3
+Rs supply mid 10
+Rp mid drain 100
+Cdl mid drain 100u
+Vcmd cmd 0 DC 10m AC 5m SIN(10m 5m 1000)
+Eamp drive 0 cmd sense 100000
+Rdom drive gate 1k
+Cdom gate 0 1.59155u
+Gfet drain sense gate sense 0.01
+Rsh sense 0 10
+Evoltage vraw 0 supply drain 1
+Rv vraw vout 1k
+Cv vout 0 33n
+Ei iraw 0 sense 0 100
+Ri iraw iout 1k
+Ci iout 0 33n
+.control
+op
+print v(drain) v(sense) v(iout)
+ac dec 20 1 100000
+let z = 1000*v(vout)/v(iout)
+wrdata analysis/bench/ac.dat z v(iout)
+tran 2u 10m
+wrdata analysis/bench/transient.dat v(sense) v(drain) v(iout) v(vout)
+.endc
+.end
